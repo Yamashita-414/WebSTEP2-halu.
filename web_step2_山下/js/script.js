@@ -31,7 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (track && activeUnit) {
         // （offsetLeft(3枚目要素の左端の位置)）- (トラック幅/2) + (要素幅/2) を計算して中央位置を決定
-        const scrollPosition = activeUnit.offsetLeft - (track.clientWidth / 2) + (activeUnit.clientWidth / 2);
+        const centerOf = (element) =>
+            element.offsetLeft - track.clientWidth / 2 + element.clientWidth / 2;
         
         // ページ全体のスクロールは動かさず、トラックの横スクロール位置だけをセット
         track.scrollLeft = scrollPosition;
@@ -61,7 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
         targetUnit.classList.add('is-active');
 
         // トラック内での横スクロール位置を計算して中央にスライドさせる
-        const scrollPosition = targetUnit.offsetLeft - (track.clientWidth / 2) + (targetUnit.clientWidth / 2);
+        const centerOf = (element) =>
+            element.offsetLeft - track.clientWidth / 2 + element.clientWidth / 2;
         
         track.scrollTo({
             left: scrollPosition,
@@ -72,7 +74,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 2. 初期表示（3番目を中央にセット。初回はアニメーションなしで即座に配置） ---
     // ※初回だけパッと表示したい場合は scrollLeft を直接使うか、瞬時に移動させます
     const initialUnit = units[productCurrentIndex];
-    const initialPos = initialUnit.offsetLeft - (track.clientWidth / 2) + (initialUnit.clientWidth / 2);
+    const centerOf = (element) =>
+        element.offsetLeft - track.clientWidth / 2 + element.clientWidth / 2;
     track.scrollLeft = initialPos;
 
 

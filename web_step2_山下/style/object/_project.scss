@@ -127,6 +127,11 @@ $z-map:(
             scroll-snap-type: x mandatory;
 
             // スクロールバーを非表示にしたい場合（ここGeminiの言いなり、よくわかってない）
+            @media (prefers-reduced-motion: reduce) {
+                .p-contents .p-product__unit {
+                    transition: none;
+            }
+}
             scrollbar-width: none; // Firefox
             &::-webkit-scrollbar {
             display: none; // Chrome, Safari

@@ -224,6 +224,13 @@ body {
   overflow-x: auto;
   padding: 0 calc(50vw - 200px);
   scroll-snap-type: x mandatory;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-contents .p-product__track .p-contents .p-product__unit {
+    transition: none;
+  }
+}
+.p-contents .p-product__track {
   scrollbar-width: none;
 }
 .p-contents .p-product__track::-webkit-scrollbar {
